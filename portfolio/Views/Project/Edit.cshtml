@@ -1,0 +1,155 @@
+﻿@model portfolio.ViewModels.ProjectFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="container mt-4">
+
+    <h1>Edit Project</h1>
+
+    <p>Update your project information below.</p>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="ProjectId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CourseId" class="form-label">
+                Course
+            </label>
+
+            <select asp-for="CourseId"
+                    asp-items="ViewBag.Courses"
+                    class="form-select">
+                <option value="">-- Select Course --</option>
+            </select>
+
+            <span asp-validation-for="CourseId"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Project Title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Description"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VideoUrl" class="form-label">
+                YouTube Video URL
+            </label>
+
+            <input asp-for="VideoUrl"
+                   class="form-control"
+                   placeholder="https://www.youtube.com/watch?v=..." />
+
+            <span asp-validation-for="VideoUrl"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrls" class="form-label">
+                Project Image URLs
+            </label>
+
+            <textarea asp-for="ImageUrls"
+                      class="form-control"
+                      rows="5"
+                      placeholder="One image URL per line"></textarea>
+
+            <small class="text-muted">
+                Enter the complete list of image URLs you want
+                saved for this project, one URL per line.
+            </small>
+
+            <span asp-validation-for="ImageUrls"
+                  class="text-danger">
+            </span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Project
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+  
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector("form");
+            const imageInput = document.querySelector(
+                'textarea[name="ImageUrls"]'
+            );
+
+            if (!(imageInput instanceof HTMLTextAreaElement) || !form) {
+                return;
+            }
+
+            const message = document.createElement("span");
+            message.className = "text-danger d-block";
+
+            imageInput.insertAdjacentElement("afterend", message);
+
+            form.addEventListener("submit", function (event) {
+                message.textContent = "";
+
+                const urls = imageInput.value
+                    .split(/\r?\n/)
+                    .map(url => url.trim())
+                    .filter(url => url.length > 0);
+
+                const urlPattern = /^https?:\/\/[^\s]+$/i;
+
+                const invalidUrl = urls.find(
+                    url => !urlPattern.test(url)
+                );
+
+                if (invalidUrl) {
+                    event.preventDefault();
+
+                    message.textContent =
+                        "Please enter a valid HTTP or HTTPS URL on every line.";
+
+                    imageInput.focus();
+                }
+            });
+        });
+    </script>
+}

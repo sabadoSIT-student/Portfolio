@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="container mt-5 text-center">
+
+    <h1 class="display-4 fw-bold">
+        Welcome to My Portfolio
+    </h1>
+
+    <p class="lead mt-3">
+        Explore my courses and projects, including their images
+        and videos.
+    </p>
+
+    <div class="mt-4">
+        <a asp-controller="Course"
+           asp-action="Index"
+           class="btn btn-primary btn-lg m-2">
+            View Courses
+        </a>
+
+        <a asp-controller="Project"
+           asp-action="Index"
+           class="btn btn-success btn-lg m-2">
+            View Projects
+        </a>
+    </div>
+
+</div>

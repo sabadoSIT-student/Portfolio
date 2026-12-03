@@ -1,0 +1,79 @@
+﻿@model List<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="container mt-4">
+
+    <h1>Courses</h1>
+
+    <p>Explore the courses in this portfolio.</p>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        Add Course
+    </a>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No courses have been added yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var course in Model)
+                {
+                    <tr>
+                        <td>@course.CourseCode</td>
+
+                        <td>@course.CourseName</td>
+
+                        <td>@course.Description</td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@course.CourseId"
+                               class="btn btn-info btn-sm">
+                                View
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@course.CourseId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@course.CourseId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+
+</div>

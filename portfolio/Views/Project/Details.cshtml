@@ -1,0 +1,100 @@
+﻿@model portfolio.Models.Project
+@using portfolio.Models
+@using System.Text.RegularExpressions
+
+@{
+    ViewData["Title"] = "Project Details";
+
+    var images = ViewBag.Images as List<ProjectImage>
+        ?? new List<ProjectImage>();
+
+    var videoMatch = string.IsNullOrWhiteSpace(Model.VideoUrl)
+        ? Match.Empty
+        : Regex.Match(
+            Model.VideoUrl,
+            @"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))([A-Za-z0-9_-]{11})",
+            RegexOptions.IgnoreCase);
+}
+
+<div class="container mt-4">
+
+    <h1>@Model.Title</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>Project Description</h4>
+            <p>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "No description available."
+                    : Model.Description)
+            </p>
+
+            <hr />
+
+            <h4>Project Images</h4>
+
+            @if (images.Count == 0)
+            {
+                <p>No project images available.</p>
+            }
+            else
+            {
+                <div class="row">
+                    @foreach (var image in images)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <img src="@image.ImageUrl"
+                                     alt="@Model.Title"
+                                     class="card-img-top"
+                                     style="height: 220px; object-fit: cover;"
+                                     loading="lazy" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <hr />
+
+            <h4>Project Video</h4>
+
+            @if (videoMatch.Success)
+            {
+                <div class="ratio ratio-16x9 mb-3">
+                    <iframe src="https://www.youtube-nocookie.com/embed/@videoMatch.Groups[1].Value"
+                            title="Project Video"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+            {
+                <a href="@Model.VideoUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Watch Project Video
+                </a>
+            }
+            else
+            {
+                <p>No project video available.</p>
+            }
+
+            <hr />
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.ProjectId"
+               class="btn btn-warning">
+                Edit Project
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to Projects
+            </a>
+
+        </div>
+    </div>
+</div>

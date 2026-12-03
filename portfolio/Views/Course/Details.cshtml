@@ -1,0 +1,38 @@
+﻿@model portfolio.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="container mt-4">
+    <h1>Course Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h4 class="card-title">@Model.CourseName</h4>
+
+            <p>
+                <strong>Course Code:</strong>
+                @Model.CourseCode
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "No description available."
+                    : Model.Description)
+            </p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.CourseId"
+               class="btn btn-warning">
+                Edit Course
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to Courses
+            </a>
+        </div>
+    </div>
+</div>
