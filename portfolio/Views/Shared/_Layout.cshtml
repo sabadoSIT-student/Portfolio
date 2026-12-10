@@ -43,6 +43,7 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
 
                     <ul class="navbar-nav mx-auto">
+
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
@@ -66,13 +67,41 @@
                                 PROJECTS
                             </a>
                         </li>
+
                     </ul>
 
-                    <a asp-controller="Course"
-                       asp-action="Create"
-                       class="btn btn-outline-light">
-                        EDITOR
-                    </a>
+                    <div class="d-flex align-items-center gap-2">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Course"
+                               asp-action="Create"
+                               class="btn btn-outline-light">
+                                EDITOR PANEL
+                            </a>
+
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="m-0">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-light">
+                                    LOGOUT
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="btn btn-outline-light">
+                                LOGIN
+                            </a>
+                        }
+
+                    </div>
 
                 </div>
             </div>
@@ -86,6 +115,7 @@
     <footer class="mt-5 py-4">
         <div class="container text-center">
             <strong>SABADO PORTFOLIO</strong>
+
             <p class="mb-0 mt-2">
                 Create. Code. Explore.
                 © @DateTime.Now.Year
@@ -100,5 +130,6 @@
             asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>
