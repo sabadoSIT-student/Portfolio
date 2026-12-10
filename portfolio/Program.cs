@@ -1,6 +1,7 @@
 
 using Npgsql;
 using portfolio.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +9,7 @@ builder.Services.AddControllersWithViews();
 
 // Supabase connection
 var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection");
+    builder.Configuration.GetConnectionString("portfolio");
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
@@ -27,6 +28,25 @@ builder.Services.AddScoped<ProjectImageRepository>();
 // Register project transaction service
 builder.Services.AddScoped<ProjectService>();
 
+// Configure editor authentication
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/Login";
+
+        options.Cookie.Name = "SabadoPortfolio.Editor";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
 // Error handling
@@ -41,6 +61,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Authentication must come before Authorization
+app.UseAuthentication();
 app.UseAuthorization();
 
 // Default route

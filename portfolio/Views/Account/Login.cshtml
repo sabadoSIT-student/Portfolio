@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Editor Login";
+    Layout = "_Layout";
+}
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-icon">🔐</div>
+
+        <h1>EDITOR LOGIN</h1>
+        <p>Welcome back to SABADO PORTFOLIO</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="login-error">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@ViewBag.ReturnUrl" />
+
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter username"
+                   required />
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required />
+
+            <button type="submit" class="login-button">
+                LOGIN
+            </button>
+        </form>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="back-link">
+            ← Back to Portfolio
+        </a>
+    </div>
+</div>
+
+<style>
+    .login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px;
+        background: #fff;
+        border: 2px solid #222;
+        border-radius: 20px;
+        box-shadow: 8px 8px 0 #222;
+        text-align: center;
+    }
+
+    .login-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+        font-weight: 900;
+        color: #222;
+    }
+
+    .login-card p {
+        color: #777;
+        margin-bottom: 25px;
+    }
+
+    .login-card form {
+        text-align: left;
+    }
+
+    .login-card label {
+        display: block;
+        font-weight: 700;
+        margin: 15px 0 7px;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 13px;
+        border: 2px solid #222;
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .login-button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        border: 2px solid #222;
+        border-radius: 10px;
+        background: #7c5cff;
+        color: white;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .login-button:hover {
+        background: #6342e8;
+    }
+
+    .login-error {
+        padding: 12px;
+        background: #ffe0e0;
+        color: #b00020;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 22px;
+        color: #555;
+        text-decoration: none;
+        font-weight: 700;
+    }
+</style>

@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Npgsql;
 using portfolio.Data;
 using portfolio.Models;
@@ -15,12 +16,16 @@ public class CourseController : Controller
         _courses = courses;
     }
 
+    // PUBLIC: View courses
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         var courses = await _courses.GetAllAsync();
         return View(courses);
     }
 
+    // PUBLIC: View course details
+    [AllowAnonymous]
     public async Task<IActionResult> Details(long id)
     {
         var course = await _courses.GetByIdAsync(id);
@@ -31,12 +36,15 @@ public class CourseController : Controller
         return View(course);
     }
 
+    // EDITOR ONLY: Create course
+    [Authorize(Roles = "Editor")]
     public IActionResult Create()
     {
         return View(new Course());
     }
 
     [HttpPost]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Course course)
     {
@@ -76,6 +84,8 @@ public class CourseController : Controller
         }
     }
 
+    // EDITOR ONLY: Edit course
+    [Authorize(Roles = "Editor")]
     public async Task<IActionResult> Edit(long id)
     {
         var course = await _courses.GetByIdAsync(id);
@@ -87,6 +97,7 @@ public class CourseController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(long id, Course course)
     {
@@ -134,6 +145,8 @@ public class CourseController : Controller
         }
     }
 
+    // EDITOR ONLY: Delete course
+    [Authorize(Roles = "Editor")]
     public async Task<IActionResult> Delete(long id)
     {
         var course = await _courses.GetByIdAsync(id);
@@ -145,6 +158,7 @@ public class CourseController : Controller
     }
 
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(long id)
     {

@@ -1,6 +1,7 @@
 ﻿
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Npgsql;
 using portfolio.Data;
@@ -164,7 +165,8 @@ public class ProjectController : Controller
         }
     }
 
-    // DISPLAY ALL PROJECTS
+    // PUBLIC: DISPLAY ALL PROJECTS
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         var projects = await _projects.GetAllAsync();
@@ -172,7 +174,8 @@ public class ProjectController : Controller
         return View(projects);
     }
 
-    // DISPLAY PROJECT DETAILS
+    // PUBLIC: DISPLAY PROJECT DETAILS
+    [AllowAnonymous]
     public async Task<IActionResult> Details(long id)
     {
         var project = await _projects.GetByIdAsync(id);
@@ -188,8 +191,9 @@ public class ProjectController : Controller
         return View(project);
     }
 
-    // CREATE PROJECT - GET
+    // EDITOR ONLY: CREATE PROJECT - GET
     [HttpGet]
+    [Authorize(Roles = "Editor")]
     public async Task<IActionResult> Create()
     {
         await LoadCoursesAsync();
@@ -197,8 +201,9 @@ public class ProjectController : Controller
         return View(new ProjectFormViewModel());
     }
 
-    // CREATE PROJECT - POST
+    // EDITOR ONLY: CREATE PROJECT - POST
     [HttpPost]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
         ProjectFormViewModel model)
@@ -237,8 +242,9 @@ public class ProjectController : Controller
         }
     }
 
-    // EDIT PROJECT - GET
+    // EDITOR ONLY: EDIT PROJECT - GET
     [HttpGet]
+    [Authorize(Roles = "Editor")]
     public async Task<IActionResult> Edit(long id)
     {
         var project = await _projects.GetByIdAsync(id);
@@ -256,8 +262,9 @@ public class ProjectController : Controller
         return View(model);
     }
 
-    // EDIT PROJECT - POST
+    // EDITOR ONLY: EDIT PROJECT - POST
     [HttpPost]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
         long id,
@@ -308,8 +315,9 @@ public class ProjectController : Controller
         }
     }
 
-    // DELETE PROJECT - GET
+    // EDITOR ONLY: DELETE PROJECT - GET
     [HttpGet]
+    [Authorize(Roles = "Editor")]
     public async Task<IActionResult> Delete(long id)
     {
         var project = await _projects.GetByIdAsync(id);
@@ -322,9 +330,10 @@ public class ProjectController : Controller
         return View(project);
     }
 
-    // DELETE PROJECT - POST
+    // EDITOR ONLY: DELETE PROJECT - POST
     [HttpPost]
     [ActionName("Delete")]
+    [Authorize(Roles = "Editor")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(long id)
     {
