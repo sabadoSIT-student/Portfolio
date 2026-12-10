@@ -4,152 +4,211 @@
     ViewData["Title"] = "Edit Project";
 }
 
-<div class="container mt-4">
+<div class="container mt-5 mb-5">
 
-    <h1>Edit Project</h1>
-
-    <p>Update your project information below.</p>
-
-    <form asp-action="Edit" method="post">
-
-        <input type="hidden" asp-for="ProjectId" />
-
-        <div asp-validation-summary="All"
-             class="text-danger">
+    <div class="edit-page-header mb-4">
+        <div>
+            <span class="edit-badge">✦ PROJECT CONTROL CENTER</span>
+            <h1>UPDATE YOUR PROJECT</h1>
+            <p>Manage your project details and customize your portfolio.</p>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseId" class="form-label">
-                Course
-            </label>
+        <div class="edit-header-icon">✏️</div>
+    </div>
 
-            <select asp-for="CourseId"
-                    asp-items="ViewBag.Courses"
-                    class="form-select">
-                <option value="">-- Select Course --</option>
-            </select>
+    <div class="row g-4">
 
-            <span asp-validation-for="CourseId"
-                  class="text-danger">
-            </span>
+        <!-- MAIN FORM -->
+
+        <div class="col-lg-8">
+
+            <div class="modern-form-card">
+
+                <div class="form-heading">
+                    <div class="form-heading-icon">01</div>
+                    <div>
+                        <h3>Project Information</h3>
+                        <p>Update the basic information about your project.</p>
+                    </div>
+                </div>
+
+                <form asp-action="Edit"
+                      asp-route-id="@Model.ProjectId"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="ProjectId" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-4">
+                    </div>
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="CourseId" class="modern-label">
+                            SELECT COURSE
+                        </label>
+
+                        <select asp-for="CourseId"
+                                asp-items="ViewBag.Courses"
+                                class="form-select modern-input">
+                            <option value="">Choose your course</option>
+                        </select>
+
+                        <span asp-validation-for="CourseId"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="Title" class="modern-label">
+                            PROJECT TITLE
+                        </label>
+
+                        <input asp-for="Title"
+                               class="form-control modern-input"
+                               placeholder="Enter your project title" />
+
+                        <span asp-validation-for="Title"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="Description" class="modern-label">
+                            PROJECT DESCRIPTION
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control modern-input"
+                                  rows="5"
+                                  placeholder="Tell us what your project is about..."></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="form-heading">
+                        <div class="form-heading-icon">02</div>
+                        <div>
+                            <h3>Media and Gallery</h3>
+                            <p>Add a video and images to showcase your work.</p>
+                        </div>
+                    </div>
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="VideoUrl" class="modern-label">
+                            YOUTUBE VIDEO URL
+                        </label>
+
+                        <input asp-for="VideoUrl"
+                               class="form-control modern-input"
+                               placeholder="https://www.youtube.com/watch?v=..." />
+
+                        <span asp-validation-for="VideoUrl"
+                              class="text-danger">
+                        </span>
+
+                        <small class="modern-help">
+                            Add a YouTube link to feature your project video.
+                        </small>
+
+                    </div>
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="ImageUrls" class="modern-label">
+                            PROJECT IMAGE URLS
+                        </label>
+
+                        <textarea asp-for="ImageUrls"
+                                  class="form-control modern-input image-url-input"
+                                  rows="7"
+                                  placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"></textarea>
+
+                        <span asp-validation-for="ImageUrls"
+                              class="text-danger">
+                        </span>
+
+                        <small class="modern-help">
+                            Existing image URLs appear here. Put each image URL on a separate line. Add, edit, or remove URLs as needed.
+                        </small>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <button type="submit"
+                                class="btn modern-save-button">
+                            ✓ SAVE CHANGES
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn modern-cancel-button">
+                            CANCEL
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Title" class="form-label">
-                Project Title
-            </label>
+        <!-- SIDE PANEL -->
 
-            <input asp-for="Title"
-                   class="form-control" />
+        <div class="col-lg-4">
 
-            <span asp-validation-for="Title"
-                  class="text-danger">
-            </span>
+            <div class="edit-side-card">
+
+                <div class="side-card-icon">🚀</div>
+
+                <h3>Project Editor</h3>
+
+                <p>
+                    Your portfolio is your space to show what
+                    you can create. Keep your information clear
+                    and your gallery updated.
+                </p>
+
+                <div class="side-tip">
+                    <strong>TIP 01</strong>
+                    <span>Use a clear and meaningful project title.</span>
+                </div>
+
+                <div class="side-tip">
+                    <strong>TIP 02</strong>
+                    <span>Write a description that explains your work.</span>
+                </div>
+
+                <div class="side-tip">
+                    <strong>TIP 03</strong>
+                    <span>Use working image URLs to showcase your project.</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">
-                Description
-            </label>
-
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
-
-            <span asp-validation-for="Description"
-                  class="text-danger">
-            </span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="VideoUrl" class="form-label">
-                YouTube Video URL
-            </label>
-
-            <input asp-for="VideoUrl"
-                   class="form-control"
-                   placeholder="https://www.youtube.com/watch?v=..." />
-
-            <span asp-validation-for="VideoUrl"
-                  class="text-danger">
-            </span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="ImageUrls" class="form-label">
-                Project Image URLs
-            </label>
-
-            <textarea asp-for="ImageUrls"
-                      class="form-control"
-                      rows="5"
-                      placeholder="One image URL per line"></textarea>
-
-            <small class="text-muted">
-                Enter the complete list of image URLs you want
-                saved for this project, one URL per line.
-            </small>
-
-            <span asp-validation-for="ImageUrls"
-                  class="text-danger">
-            </span>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Update Project
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-
-    </form>
+    </div>
 
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-
-  
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const form = document.querySelector("form");
-            const imageInput = document.querySelector(
-                'textarea[name="ImageUrls"]'
-            );
-
-            if (!(imageInput instanceof HTMLTextAreaElement) || !form) {
-                return;
-            }
-
-            const message = document.createElement("span");
-            message.className = "text-danger d-block";
-
-            imageInput.insertAdjacentElement("afterend", message);
-
-            form.addEventListener("submit", function (event) {
-                message.textContent = "";
-
-                const urls = imageInput.value
-                    .split(/\r?\n/)
-                    .map(url => url.trim())
-                    .filter(url => url.length > 0);
-
-                const urlPattern = /^https?:\/\/[^\s]+$/i;
-
-                const invalidUrl = urls.find(
-                    url => !urlPattern.test(url)
-                );
-
-                if (invalidUrl) {
-                    event.preventDefault();
-
-                    message.textContent =
-                        "Please enter a valid HTTP or HTTPS URL on every line.";
-
-                    imageInput.focus();
-                }
-            });
-        });
-    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

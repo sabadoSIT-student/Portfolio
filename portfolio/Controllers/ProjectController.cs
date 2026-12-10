@@ -28,6 +28,7 @@ public class ProjectController : Controller
         _projectService = projectService;
     }
 
+    // LOAD COURSES FOR DROPDOWN
     private async Task LoadCoursesAsync()
     {
         var courses = await _courses.GetAllAsync();
@@ -38,8 +39,8 @@ public class ProjectController : Controller
             "CourseName");
     }
 
-    private async Task LoadImagesAsync(
-        ProjectFormViewModel model)
+    // LOAD EXISTING IMAGES
+    private async Task LoadImagesAsync(ProjectFormViewModel model)
     {
         var images = await _images.GetByProjectIdAsync(
             model.ProjectId);
@@ -49,6 +50,7 @@ public class ProjectController : Controller
             images.Select(image => image.ImageUrl));
     }
 
+    // CONVERT IMAGE TEXT INTO A LIST
     private List<string> GetImageUrls(string? imageUrls)
     {
         return (imageUrls ?? string.Empty)
@@ -60,12 +62,12 @@ public class ProjectController : Controller
             .ToList();
     }
 
+    // VALIDATE IMAGE URLS
     private void ValidateImageUrls(List<string> imageUrls)
     {
-        const string pattern =
-            @"^https?://[^\s]+$";
+        const string pattern = @"^https?://[^\s]+$";
 
-        foreach (string url in imageUrls)
+        foreach (var url in imageUrls)
         {
             if (!Regex.IsMatch(
                 url,
@@ -79,18 +81,20 @@ public class ProjectController : Controller
         }
 
         var duplicates = imageUrls
-            .GroupBy(url => url, StringComparer.OrdinalIgnoreCase)
-            .Where(group => group.Count() > 1)
-            .Select(group => group.Key);
+            .GroupBy(
+                url => url,
+                StringComparer.OrdinalIgnoreCase)
+            .Where(group => group.Count() > 1);
 
-        foreach (string duplicate in duplicates)
+        foreach (var duplicate in duplicates)
         {
             ModelState.AddModelError(
                 nameof(ProjectFormViewModel.ImageUrls),
-                $"Duplicate image URL: {duplicate}");
+                $"Duplicate image URL: {duplicate.Key}");
         }
     }
 
+    // CONVERT FORM TO PROJECT
     private Project ToProject(ProjectFormViewModel model)
     {
         return new Project
@@ -103,6 +107,7 @@ public class ProjectController : Controller
         };
     }
 
+    // CONVERT PROJECT TO FORM
     private ProjectFormViewModel ToFormModel(Project project)
     {
         return new ProjectFormViewModel
@@ -115,45 +120,51 @@ public class ProjectController : Controller
         };
     }
 
+    // DATABASE ERROR HANDLING
     private void AddDatabaseError(Exception exception)
     {
-        if (exception is PostgresException postgresException)
-        {
-            switch (postgresException.SqlState)
-            {
-                case "23503":
-                    ModelState.AddModelError(
-                        string.Empty,
-                        "The selected course does not exist.");
-                    break;
+        var postgresException =
+            exception as PostgresException ??
+            exception.InnerException as PostgresException;
 
-                case "23505":
-                    ModelState.AddModelError(
-                        string.Empty,
-                        "A duplicate record or image URL already exists.");
-                    break;
-
-                case "23514":
-                    ModelState.AddModelError(
-                        string.Empty,
-                        "The information does not meet the database rules.");
-                    break;
-
-                default:
-                    ModelState.AddModelError(
-                        string.Empty,
-                        "A database error occurred. Please check your information.");
-                    break;
-            }
-        }
-        else
+        if (postgresException == null)
         {
             ModelState.AddModelError(
                 string.Empty,
                 "An unexpected error occurred. Please try again.");
+
+            return;
+        }
+
+        switch (postgresException.SqlState)
+        {
+            case "23503":
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The selected course or project does not exist.");
+                break;
+
+            case "23505":
+                ModelState.AddModelError(
+                    string.Empty,
+                    "A duplicate record or image URL already exists.");
+                break;
+
+            case "23514":
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The information does not meet the database rules.");
+                break;
+
+            default:
+                ModelState.AddModelError(
+                    string.Empty,
+                    "A database error occurred. Please check your information.");
+                break;
         }
     }
 
+    // DISPLAY ALL PROJECTS
     public async Task<IActionResult> Index()
     {
         var projects = await _projects.GetAllAsync();
@@ -161,12 +172,15 @@ public class ProjectController : Controller
         return View(projects);
     }
 
+    // DISPLAY PROJECT DETAILS
     public async Task<IActionResult> Details(long id)
     {
         var project = await _projects.GetByIdAsync(id);
 
         if (project == null)
+        {
             return NotFound();
+        }
 
         ViewBag.Images =
             await _images.GetByProjectIdAsync(id);
@@ -174,6 +188,8 @@ public class ProjectController : Controller
         return View(project);
     }
 
+    // CREATE PROJECT - GET
+    [HttpGet]
     public async Task<IActionResult> Create()
     {
         await LoadCoursesAsync();
@@ -181,6 +197,7 @@ public class ProjectController : Controller
         return View(new ProjectFormViewModel());
     }
 
+    // CREATE PROJECT - POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
@@ -193,6 +210,7 @@ public class ProjectController : Controller
         if (!ModelState.IsValid)
         {
             await LoadCoursesAsync();
+
             return View(model);
         }
 
@@ -204,6 +222,9 @@ public class ProjectController : Controller
                 project,
                 imageUrls);
 
+            TempData["Success"] =
+                "Project successfully added.";
+
             return RedirectToAction(nameof(Index));
         }
         catch (Exception exception)
@@ -216,12 +237,16 @@ public class ProjectController : Controller
         }
     }
 
+    // EDIT PROJECT - GET
+    [HttpGet]
     public async Task<IActionResult> Edit(long id)
     {
         var project = await _projects.GetByIdAsync(id);
 
         if (project == null)
+        {
             return NotFound();
+        }
 
         var model = ToFormModel(project);
 
@@ -231,6 +256,7 @@ public class ProjectController : Controller
         return View(model);
     }
 
+    // EDIT PROJECT - POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
@@ -238,12 +264,17 @@ public class ProjectController : Controller
         ProjectFormViewModel model)
     {
         if (id != model.ProjectId)
+        {
             return BadRequest();
+        }
 
-        var existingProject = await _projects.GetByIdAsync(id);
+        var existingProject =
+            await _projects.GetByIdAsync(id);
 
         if (existingProject == null)
+        {
             return NotFound();
+        }
 
         var imageUrls = GetImageUrls(model.ImageUrls);
 
@@ -252,6 +283,7 @@ public class ProjectController : Controller
         if (!ModelState.IsValid)
         {
             await LoadCoursesAsync();
+
             return View(model);
         }
 
@@ -260,6 +292,9 @@ public class ProjectController : Controller
             await _projectService.UpdateWithImagesAsync(
                 ToProject(model),
                 imageUrls);
+
+            TempData["Success"] =
+                "Project successfully updated.";
 
             return RedirectToAction(nameof(Index));
         }
@@ -273,26 +308,54 @@ public class ProjectController : Controller
         }
     }
 
+    // DELETE PROJECT - GET
+    [HttpGet]
     public async Task<IActionResult> Delete(long id)
     {
         var project = await _projects.GetByIdAsync(id);
 
         if (project == null)
+        {
             return NotFound();
+        }
 
         return View(project);
     }
 
-    [HttpPost, ActionName("Delete")]
+    // DELETE PROJECT - POST
+    [HttpPost]
+    [ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(long id)
     {
         var project = await _projects.GetByIdAsync(id);
 
         if (project == null)
+        {
             return NotFound();
+        }
 
-        await _projects.DeleteAsync(id);
+        try
+        {
+            await _projects.DeleteAsync(id);
+
+            TempData["Success"] =
+                "Project successfully deleted.";
+        }
+        catch (Exception exception)
+        {
+            var postgresException =
+                exception as PostgresException ??
+                exception.InnerException as PostgresException;
+
+            TempData["Error"] = postgresException?.SqlState switch
+            {
+                "23503" => "This project cannot be deleted because it is being used by another record.",
+                "23505" => "A duplicate database record prevented deletion.",
+                "23514" => "The database rules prevented deletion.",
+                _ => "Unable to delete the project. Please try again."
+            };
+        }
 
         return RedirectToAction(nameof(Index));
     }

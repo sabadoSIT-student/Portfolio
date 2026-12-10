@@ -4,73 +4,179 @@
     ViewData["Title"] = "Edit Course";
 }
 
-<div class="container mt-4">
+<div class="container mt-5 mb-5">
 
-    <h1>Edit Course</h1>
+    <div class="edit-page-header mb-4">
 
-    <p>Update the course information below.</p>
+        <div>
+            <span class="edit-badge">✦ COURSE CONTROL CENTER</span>
 
-    <form asp-action="Edit"
-          asp-route-id="@Model.CourseId"
-          method="post">
+            <h1>EDIT COURSE</h1>
 
-        <input type="hidden" asp-for="CourseId" />
-
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger">
+            <p>
+                Update your course information and keep
+                your portfolio organized.
+            </p>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseCode" class="form-label">
-                Course Code
-            </label>
+        <div class="edit-header-icon">✏️</div>
 
-            <input asp-for="CourseCode" class="form-control" />
+    </div>
 
-            <span asp-validation-for="CourseCode"
-                  class="text-danger">
-            </span>
+    <div class="row g-4">
+
+        <!-- EDIT FORM -->
+
+        <div class="col-lg-8">
+
+            <div class="modern-form-card">
+
+                <div class="form-heading">
+
+                    <div class="form-heading-icon">01</div>
+
+                    <div>
+                        <h3>Update Course Information</h3>
+                        <p>Modify the details of your selected course.</p>
+                    </div>
+
+                </div>
+
+                <form asp-action="Edit"
+                      asp-route-id="@Model.CourseId"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           asp-for="CourseId" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-4">
+                    </div>
+
+                    <!-- COURSE CODE -->
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="CourseCode"
+                               class="modern-label">
+                            COURSE CODE
+                        </label>
+
+                        <input asp-for="CourseCode"
+                               class="form-control modern-input"
+                               placeholder="Example: DBMWEB1" />
+
+                        <span asp-validation-for="CourseCode"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <!-- COURSE NAME -->
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="CourseName"
+                               class="modern-label">
+                            COURSE NAME
+                        </label>
+
+                        <input asp-for="CourseName"
+                               class="form-control modern-input"
+                               placeholder="Enter the full course name" />
+
+                        <span asp-validation-for="CourseName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="modern-form-group">
+
+                        <label asp-for="Description"
+                               class="modern-label">
+                            COURSE DESCRIPTION
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control modern-input"
+                                  rows="5"
+                                  placeholder="Write a short description about this course..."></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <button type="submit"
+                                class="btn modern-save-button">
+                            SAVE CHANGES
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn modern-cancel-button">
+                            CANCEL
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
         </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseName" class="form-label">
-                Course Name
-            </label>
+        <!-- SIDE PANEL -->
 
-            <input asp-for="CourseName" class="form-control" />
+        <div class="col-lg-4">
 
-            <span asp-validation-for="CourseName"
-                  class="text-danger">
-            </span>
+            <div class="edit-side-card">
+
+                <div class="side-card-icon">🎮</div>
+
+                <h3>Course Settings</h3>
+
+                <p>
+                    Keep your course details accurate
+                    so your projects stay organized.
+                </p>
+
+                <div class="side-tip">
+                    <strong>TIP 01</strong>
+                    <span>Double-check the course code before saving.</span>
+                </div>
+
+                <div class="side-tip">
+                    <strong>TIP 02</strong>
+                    <span>Use a clear and recognizable course name.</span>
+                </div>
+
+                <div class="side-tip">
+                    <strong>TIP 03</strong>
+                    <span>Changes will update the course information in your portfolio.</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">
-                Description
-            </label>
-
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4">
-            </textarea>
-
-            <span asp-validation-for="Description"
-                  class="text-danger">
-            </span>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Update Course
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-
-    </form>
+    </div>
 
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

@@ -1,31 +1,943 @@
-html {
-  font-size: 14px;
+
+/* =====================================================
+   SABADO PORTFOLIO
+   MODERN GAMING / ROBLOX-INSPIRED DESIGN
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+    --primary: #e2231a;
+    --primary-dark: #bd1710;
+    --dark: #17191d;
+    --dark-light: #252932;
+    --background: #f3f4f6;
+    --white: #ffffff;
+    --text: #20232a;
+    --muted: #818895;
+    --border: #e5e7eb;
+    --radius: 18px;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+main {
+    flex: 1;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+a {
+    text-decoration: none;
 }
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   2. NAVIGATION
+===================================================== */
+
+.navbar {
+    padding: 17px 0;
+    background: var(--dark) !important;
+    border-bottom: 4px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    transition: 0.25s ease;
+}
+
+    .navbar-brand:hover {
+        color: var(--primary) !important;
+        transform: scale(1.04);
+    }
+
+.navbar-nav {
+    gap: 10px;
+}
+
+.navbar .nav-link {
+    padding: 12px 16px !important;
+    border-radius: 9px;
+    color: #d9dce2 !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.25s ease;
+}
+
+    .navbar .nav-link:hover {
+        background: var(--dark-light);
+        color: white !important;
+    }
+
+.navbar-toggler {
+    border: 1px solid #555 !important;
+}
+
+
+/* =====================================================
+   3. BUTTONS
+===================================================== */
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+
+.btn-primary,
+.btn-success {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(226, 35, 26, 0.2);
+}
+
+    .btn-primary:hover,
+    .btn-success:hover {
+        border-color: var(--primary-dark) !important;
+        background: var(--primary-dark) !important;
+        box-shadow: 0 8px 20px rgba(226, 35, 26, 0.3);
+    }
+
+.btn-secondary {
+    border-color: #343943 !important;
+    background: #343943 !important;
+    color: white !important;
+}
+
+.btn-warning {
+    border-color: #ffbd35 !important;
+    background: #ffbd35 !important;
+    color: #202020 !important;
+}
+
+.btn-danger {
+    border-color: #dc3545 !important;
+    background: #dc3545 !important;
+    color: white !important;
+}
+
+.btn-info {
+    border-color: #2775d7 !important;
+    background: #2775d7 !important;
+    color: white !important;
+}
+
+.btn-outline-light {
+    border: 2px solid white !important;
+    color: white !important;
+}
+
+    .btn-outline-light:hover {
+        background: white !important;
+        color: var(--dark) !important;
+    }
+
+
+/* =====================================================
+   4. HOMEPAGE HERO
+===================================================== */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    margin-top: 35px;
+    padding: 85px 55px;
+    border-radius: 24px;
+    border-bottom: 7px solid var(--primary);
+    background: linear-gradient(135deg, #17191d, #303641);
+    box-shadow: var(--shadow);
+}
+
+    .hero-section::before {
+        position: absolute;
+        top: -120px;
+        right: -80px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: rgba(226, 35, 26, 0.18);
+        content: "";
+    }
+
+    .hero-section::after {
+        position: absolute;
+        bottom: -100px;
+        left: 35%;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        content: "";
+    }
+
+    .hero-section h1 {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 900;
+        letter-spacing: -2px;
+    }
+
+    .hero-section p {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+        color: #c7cbd2;
+        font-size: 16px;
+    }
+
+.hero-label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(226, 35, 26, 0.18);
+    color: #ff7770;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 25px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: white;
+    font-size: 65px;
+    font-weight: 900;
+    box-shadow: 0 10px 30px rgba(226, 35, 26, 0.35);
+    transform: rotate(-5deg);
+    transition: 0.3s ease;
+}
+
+    .hero-logo:hover {
+        transform: rotate(0deg) scale(1.08);
+    }
+
+.hero-caption {
+    color: #aeb4bd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   5. SECTION TITLES
+===================================================== */
+
+.section-title {
+    margin-bottom: 25px;
+    padding-left: 15px;
+    border-left: 5px solid var(--primary);
+    color: var(--dark);
+    font-size: 25px;
+    font-weight: 900;
+}
+
+
+/* =====================================================
+   6. GENERAL CARDS
+===================================================== */
+
+.home-card,
+.project-card,
+.course-card {
+    height: 100%;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+    .home-card:hover,
+    .project-card:hover,
+    .course-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(226, 35, 26, 0.35);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+    }
+
+    .home-card h3,
+    .project-card h3,
+    .course-card h3 {
+        color: var(--dark);
+        font-size: 20px;
+        font-weight: 900;
+    }
+
+.home-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: #fff0ef;
+    color: var(--primary);
+    font-size: 30px;
+    transition: 0.25s ease;
+}
+
+.home-card:hover .home-card-icon,
+.project-card:hover .home-card-icon,
+.course-card:hover .home-card-icon {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* =====================================================
+   7. PROJECT AND COURSE CARDS
+===================================================== */
+
+.project-card,
+.course-card {
+    display: flex;
+    flex-direction: column;
+}
+
+    .project-card p,
+    .course-card p {
+        flex-grow: 1;
+    }
+
+    .project-card .btn,
+    .course-card .btn {
+        margin-top: 8px;
+    }
+
+
+/* =====================================================
+   8. ABOUT SECTION
+===================================================== */
+
+.about-section {
+    margin-top: 50px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+    .about-section h2 {
+        color: var(--dark);
+    }
+
+
+/* =====================================================
+   9. MODERN EDITOR HEADER
+===================================================== */
+
+.edit-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 40px;
+    border-radius: 22px;
+    border-bottom: 5px solid var(--primary);
+    background: linear-gradient(120deg, #17191d, #303641);
+    box-shadow: var(--shadow);
+}
+
+    .edit-page-header h1 {
+        margin: 15px 0 10px;
+        color: white;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 900;
+    }
+
+    .edit-page-header p {
+        margin: 0;
+        color: #bfc5ce;
+    }
+
+.edit-badge {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: rgba(226, 35, 26, 0.18);
+    color: #ff817b;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.edit-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    height: 85px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 42px;
+}
+
+
+/* =====================================================
+   10. MODERN FORM CARD
+===================================================== */
+
+.modern-form-card {
+    padding: 35px;
+    border: 1px solid #e7e9ed;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #fff0ef;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.form-heading h3 {
+    margin: 0 0 5px;
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.form-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.modern-form-group {
+    margin-bottom: 25px;
+}
+
+.modern-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #333944;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   11. INPUTS AND TEXTAREAS
+===================================================== */
+
+.form-control,
+.form-select,
+.modern-input {
+    min-height: 50px;
+    padding: 13px 16px;
+    border: 1px solid #e1e4e9;
+    border-radius: 11px;
+    background: #fafbfc;
+    color: #20232a;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+    .form-control:hover,
+    .form-select:hover,
+    .modern-input:hover {
+        border-color: #c5c9d0;
+        background: white;
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    .modern-input:focus {
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.09);
+    }
+
+textarea.form-control,
+textarea.modern-input {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.image-url-input {
+    font-family: monospace;
+    line-height: 1.8;
+}
+
+.modern-help {
+    display: block;
+    margin-top: 9px;
+    color: #858c97;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-divider {
+    height: 1px;
+    margin: 30px 0;
+    background: #eceef1;
+}
+
+
+/* =====================================================
+   12. MODERN FORM BUTTONS
+===================================================== */
+
+.modern-save-button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 11px;
+    background: var(--primary);
+    color: white;
+    font-weight: 900;
+    transition: 0.25s ease;
+}
+
+    .modern-save-button:hover {
+        transform: translateY(-3px);
+        background: var(--primary-dark);
+        color: white;
+        box-shadow: 0 8px 20px rgba(226, 35, 26, 0.2);
+    }
+
+.modern-cancel-button {
+    padding: 14px 25px;
+    border: 1px solid #e1e4e9;
+    border-radius: 11px;
+    background: #f4f5f7;
+    color: #343943;
+    font-weight: 900;
+}
+
+    .modern-cancel-button:hover {
+        background: #e7e9ed;
+        color: var(--dark);
+    }
+
+
+/* =====================================================
+   13. EDITOR SIDE PANEL
+===================================================== */
+
+.edit-side-card {
+    position: sticky;
+    top: 25px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #20232a;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.side-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    background: rgba(226, 35, 26, 0.2);
+    font-size: 30px;
+}
+
+.edit-side-card h3 {
+    color: white;
+    font-weight: 900;
+}
+
+.edit-side-card > p {
+    color: #bfc5ce;
+    font-size: 13px;
+}
+
+.side-tip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #3a3e47;
+}
+
+    .side-tip strong {
+        color: #ff7770;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .side-tip span {
+        color: #d4d8df;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+
+/* =====================================================
+   14. PROJECT DETAILS
+===================================================== */
+
+.project-details-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px;
+    border-radius: 20px;
+    border-bottom: 6px solid var(--primary);
+    background: linear-gradient(135deg, #191b1d, #343a40);
+    box-shadow: var(--shadow);
+}
+
+    .project-details-hero h1 {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        font-weight: 900;
+    }
+
+    .project-details-hero p {
+        position: relative;
+        z-index: 1;
+        max-width: 750px;
+        color: #d5d9dc;
+    }
+
+
+/* =====================================================
+   15. PROJECT GALLERY
+===================================================== */
+
+.gallery-card {
+    overflow: hidden;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+    .gallery-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+.gallery-image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   16. ABOUT AND EMPTY CONTENT
+===================================================== */
+
+.home-card.text-center {
+    padding: 35px;
+}
+
+    .home-card.text-center h3 {
+        margin-top: 12px;
+    }
+
+
+/* =====================================================
+   17. TABLES
+===================================================== */
+
+.table {
+    overflow: hidden;
+    border-radius: 12px;
+    background: white;
+}
+
+    .table thead th {
+        padding: 16px;
+        background: var(--dark);
+        color: white;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background: #fff5f4;
+    }
+
+
+/* =====================================================
+   18. ALERTS AND VALIDATION
+===================================================== */
+
+.alert {
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.text-danger,
+.field-validation-error,
+.validation-summary-errors {
+    color: #dc3545 !important;
+    font-size: 13px;
+}
+
+.input-validation-error {
+    border-color: #dc3545 !important;
+}
+
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+
+footer {
+    margin-top: 70px;
+    padding: 35px 0 !important;
+    border-top: 4px solid var(--primary);
+    background: var(--dark);
+    color: white;
+}
+
+    footer strong {
+        color: white;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    footer p {
+        color: #aeb4bd;
+        font-size: 13px;
+    }
+
+
+/* =====================================================
+   20. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        margin-top: 20px;
+        padding: 45px 25px;
+    }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+
+    .hero-logo {
+        width: 85px;
+        height: 85px;
+        font-size: 48px;
+    }
+
+    .project-details-hero {
+        padding: 30px 22px;
+    }
+
+    .edit-page-header {
+        padding: 27px;
+    }
+
+    .edit-header-icon {
+        min-width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .modern-form-card {
+        padding: 22px;
+    }
+
+    .edit-side-card {
+        position: static;
+    }
+
+    .gallery-image {
+        height: 200px;
+    }
+
+    .navbar-nav {
+        gap: 3px;
+        padding: 12px 0;
+    }
+
+    .about-section {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+
+    .btn {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .edit-page-header {
+        padding: 22px;
+    }
+
+    .modern-form-card {
+        padding: 18px;
+    }
+
+    .form-heading h3 {
+        font-size: 16px;
+    }
+}
+
+/* =====================================
+   ROBLOX-INSPIRED WEBSITE BACKGROUND
+===================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.8), transparent 18%), radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.65), transparent 20%), linear-gradient( 180deg, #69c8ff 0%, #a5e1ff 38%, #d9f3ff 65%, #f3f7ff 100% );
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+    /* Floating Roblox-style blocks */
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.25) 45% 55%, transparent 55%), linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.2) 45% 55%, transparent 55%);
+        background-size: 160px 160px, 220px 220px;
+        background-position: 20px 30px, 100px 120px;
+    }
+
+/* Keep website content above the background */
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Roblox-inspired colorful cards */
+
+.modern-form-card,
+.edit-side-card,
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(31, 83, 125, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+/* Colorful gaming buttons */
+
+.btn-primary,
+.modern-save-button {
+    background: #e2231a;
+    border: none;
+    color: white;
+    font-weight: 800;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+    .btn-primary:hover,
+    .modern-save-button:hover {
+        background: #b91c1c;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(226, 35, 26, 0.25);
+    }

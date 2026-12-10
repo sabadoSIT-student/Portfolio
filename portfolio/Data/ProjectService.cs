@@ -35,15 +35,10 @@ public class ProjectService
             await using var projectCommand =
                 new NpgsqlCommand(projectSql, connection, transaction);
 
-            projectCommand.Parameters.AddWithValue(
-                "course_id", project.CourseId);
-
-            projectCommand.Parameters.AddWithValue(
-                "title", project.Title);
-
+            projectCommand.Parameters.AddWithValue("course_id", project.CourseId);
+            projectCommand.Parameters.AddWithValue("title", project.Title);
             projectCommand.Parameters.AddWithValue(
                 "description", (object?)project.Description ?? DBNull.Value);
-
             projectCommand.Parameters.AddWithValue(
                 "video_url", (object?)project.VideoUrl ?? DBNull.Value);
 
@@ -63,11 +58,8 @@ public class ProjectService
                 await using var imageCommand =
                     new NpgsqlCommand(imageSql, connection, transaction);
 
-                imageCommand.Parameters.AddWithValue(
-                    "project_id", projectId);
-
-                imageCommand.Parameters.AddWithValue(
-                    "image_url", imageUrl);
+                imageCommand.Parameters.AddWithValue("project_id", projectId);
+                imageCommand.Parameters.AddWithValue("image_url", imageUrl);
 
                 await imageCommand.ExecuteNonQueryAsync();
             }
@@ -106,20 +98,13 @@ public class ProjectService
             await using var updateCommand =
                 new NpgsqlCommand(updateSql, connection, transaction);
 
-            updateCommand.Parameters.AddWithValue(
-                "course_id", project.CourseId);
-
-            updateCommand.Parameters.AddWithValue(
-                "title", project.Title);
-
+            updateCommand.Parameters.AddWithValue("course_id", project.CourseId);
+            updateCommand.Parameters.AddWithValue("title", project.Title);
             updateCommand.Parameters.AddWithValue(
                 "description", (object?)project.Description ?? DBNull.Value);
-
             updateCommand.Parameters.AddWithValue(
                 "video_url", (object?)project.VideoUrl ?? DBNull.Value);
-
-            updateCommand.Parameters.AddWithValue(
-                "project_id", project.ProjectId);
+            updateCommand.Parameters.AddWithValue("project_id", project.ProjectId);
 
             int rowsUpdated = await updateCommand.ExecuteNonQueryAsync();
 
@@ -133,27 +118,22 @@ public class ProjectService
             await using var deleteCommand =
                 new NpgsqlCommand(deleteImagesSql, connection, transaction);
 
-            deleteCommand.Parameters.AddWithValue(
-                "project_id", project.ProjectId);
-
+            deleteCommand.Parameters.AddWithValue("project_id", project.ProjectId);
             await deleteCommand.ExecuteNonQueryAsync();
 
             foreach (string imageUrl in imageUrls)
             {
-                const string insertImageSql = @"
+                const string imageSql = @"
                     INSERT INTO portfolio.project_image
                         (project_id, image_url)
                     VALUES
                         (@project_id, @image_url);";
 
                 await using var imageCommand =
-                    new NpgsqlCommand(insertImageSql, connection, transaction);
+                    new NpgsqlCommand(imageSql, connection, transaction);
 
-                imageCommand.Parameters.AddWithValue(
-                    "project_id", project.ProjectId);
-
-                imageCommand.Parameters.AddWithValue(
-                    "image_url", imageUrl);
+                imageCommand.Parameters.AddWithValue("project_id", project.ProjectId);
+                imageCommand.Parameters.AddWithValue("image_url", imageUrl);
 
                 await imageCommand.ExecuteNonQueryAsync();
             }

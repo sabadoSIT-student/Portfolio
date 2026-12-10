@@ -4,11 +4,19 @@
     ViewData["Title"] = "Courses";
 }
 
-<div class="container mt-4">
+<div class="container mt-5">
 
-    <h1>Courses</h1>
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <span class="hero-label">MY LEARNING JOURNEY</span>
+            <h1 class="fw-bold">MY COURSES</h1>
+            <p>Explore the courses I have studied as an IT student.</p>
+        </div>
 
-    <p>Explore the courses in this portfolio.</p>
+        <a asp-action="Create" class="btn btn-primary">
+            + ADD COURSE
+        </a>
+    </div>
 
     @if (TempData["Error"] != null)
     {
@@ -17,63 +25,71 @@
         </div>
     }
 
-    <a asp-action="Create" class="btn btn-primary mb-3">
-        Add Course
-    </a>
-
     @if (Model == null || !Model.Any())
     {
-        <div class="alert alert-info">
-            No courses have been added yet.
+        <div class="home-card text-center">
+            <div class="home-card-icon">📚</div>
+
+            <h3>No Courses Yet</h3>
+
+            <p>Your courses will appear here when you add them.</p>
+
+            <a asp-action="Create" class="btn btn-primary">
+                ADD FIRST COURSE
+            </a>
         </div>
     }
     else
     {
-        <table class="table table-bordered table-striped">
+        <div class="row g-4">
 
-            <thead>
-                <tr>
-                    <th>Course Code</th>
-                    <th>Course Name</th>
-                    <th>Description</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+            @foreach (var course in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
 
-            <tbody>
-                @foreach (var course in Model)
-                {
-                    <tr>
-                        <td>@course.CourseCode</td>
+                        <div class="card-body d-flex flex-column">
 
-                        <td>@course.CourseName</td>
+                            <span class="badge bg-primary align-self-start mb-3">
+                                @course.CourseCode
+                            </span>
 
-                        <td>@course.Description</td>
+                            <h4 class="card-title">
+                                @course.CourseName
+                            </h4>
 
-                        <td>
-                            <a asp-action="Details"
-                               asp-route-id="@course.CourseId"
-                               class="btn btn-info btn-sm">
-                                View
-                            </a>
+                            <p class="card-text">
+                                @course.Description
+                            </p>
 
-                            <a asp-action="Edit"
-                               asp-route-id="@course.CourseId"
-                               class="btn btn-warning btn-sm">
-                                Edit
-                            </a>
+                            <div class="mt-auto pt-3">
 
-                            <a asp-action="Delete"
-                               asp-route-id="@course.CourseId"
-                               class="btn btn-danger btn-sm">
-                                Delete
-                            </a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
+                                <a asp-action="Details"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-info">
+                                    VIEW
+                                </a>
 
-        </table>
+                                <a asp-action="Edit"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-warning">
+                                    EDIT
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-danger">
+                                    DELETE
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
     }
 
 </div>

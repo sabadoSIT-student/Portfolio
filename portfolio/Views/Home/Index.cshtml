@@ -1,30 +1,183 @@
 ﻿@{
-    ViewData["Title"] = "Welcome";
+    ViewData["Title"] = "Home";
 }
 
-<div class="container mt-5 text-center">
+<div class="container mt-4 mb-5">
 
-    <h1 class="display-4 fw-bold">
-        Welcome to My Portfolio
-    </h1>
+    <!-- HERO SECTION -->
 
-    <p class="lead mt-3">
-        Explore my courses and projects, including their images
-        and videos.
-    </p>
+    <section class="hero-section">
 
-    <div class="mt-4">
-        <a asp-controller="Course"
-           asp-action="Index"
-           class="btn btn-primary btn-lg m-2">
-            View Courses
-        </a>
+        <div class="hero-logo">
+            S
+        </div>
+
+        <span class="hero-label">
+            WELCOME TO MY PORTFOLIO
+        </span>
+
+        <h1>
+            SABADO<br />
+            PORTFOLIO
+        </h1>
+
+        <p>
+            Welcome to my personal portfolio!
+            Explore my projects, discover my courses,
+            and see what I have created as an IT student.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+
+            <a asp-controller="Project"
+               asp-action="Index"
+               class="btn btn-primary">
+                EXPLORE PROJECTS
+            </a>
+
+            <a asp-controller="Course"
+               asp-action="Index"
+               class="btn btn-outline-light">
+                VIEW COURSES
+            </a>
+
+        </div>
+
+        <div class="hero-caption mt-4">
+            CREATE. CODE. EXPLORE.
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORE SECTION -->
+
+    <section class="mt-5">
+
+        <h2 class="section-title">
+            EXPLORE MY PORTFOLIO
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="home-card">
+
+                    <div class="home-card-icon">
+                        🎮
+                    </div>
+
+                    <h3>MY PROJECTS</h3>
+
+                    <p>
+                        Discover the projects I have developed,
+                        including school activities and programming work.
+                    </p>
+
+                    <a asp-controller="Project"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        EXPLORE PROJECTS
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="home-card">
+
+                    <div class="home-card-icon">
+                        📚
+                    </div>
+
+                    <h3>MY COURSES</h3>
+
+                    <p>
+                        Explore the courses I have taken
+                        and the subjects that help me grow
+                        as an IT student.
+                    </p>
+
+                    <a asp-controller="Course"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        VIEW COURSES
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME -->
+
+    <section class="about-section mt-5">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-4 text-center">
+
+                <div class="hero-logo mx-auto">
+                    S
+                </div>
+
+                <h3>SABADO</h3>
+
+                <p>IT STUDENT</p>
+
+            </div>
+
+            <div class="col-md-8">
+
+                <span class="hero-label">
+                    GET TO KNOW ME
+                </span>
+
+                <h2>ABOUT ME</h2>
+
+                <p>
+                    Hello! I am an Information Technology student
+                    who enjoys learning about programming,
+                    database development, and web design.
+                </p>
+
+                <p>
+                    This portfolio is where I showcase my school
+                    projects, skills, and learning journey.
+                    Every project represents an opportunity
+                    to improve and learn something new.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+
+    <section class="text-center mt-5 py-4">
+
+        <h2>LET'S EXPLORE!</h2>
+
+        <p>
+            Thank you for visiting SABADO PORTFOLIO.
+        </p>
 
         <a asp-controller="Project"
            asp-action="Index"
-           class="btn btn-success btn-lg m-2">
-            View Projects
+           class="btn btn-primary">
+            START EXPLORING
         </a>
-    </div>
+
+    </section>
 
 </div>

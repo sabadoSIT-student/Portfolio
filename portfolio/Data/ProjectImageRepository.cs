@@ -13,11 +13,13 @@ public class ProjectImageRepository
         _dataSource = dataSource;
     }
 
+    // GET ALL IMAGES FOR A PROJECT
     public async Task<List<ProjectImage>> GetByProjectIdAsync(long projectId)
     {
         var images = new List<ProjectImage>();
 
-        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var connection =
+            await _dataSource.OpenConnectionAsync();
 
         const string sql = @"
             SELECT image_id, project_id, image_url
@@ -26,6 +28,7 @@ public class ProjectImageRepository
             ORDER BY image_id;";
 
         await using var command = new NpgsqlCommand(sql, connection);
+
         command.Parameters.AddWithValue("project_id", projectId);
 
         await using var reader = await command.ExecuteReaderAsync();
@@ -43,9 +46,11 @@ public class ProjectImageRepository
         return images;
     }
 
+    // GET ONE IMAGE BY ID
     public async Task<ProjectImage?> GetByIdAsync(long id)
     {
-        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var connection =
+            await _dataSource.OpenConnectionAsync();
 
         const string sql = @"
             SELECT image_id, project_id, image_url
@@ -53,26 +58,29 @@ public class ProjectImageRepository
             WHERE image_id = @id;";
 
         await using var command = new NpgsqlCommand(sql, connection);
+
         command.Parameters.AddWithValue("id", id);
 
         await using var reader = await command.ExecuteReaderAsync();
 
-        if (await reader.ReadAsync())
+        if (!await reader.ReadAsync())
         {
-            return new ProjectImage
-            {
-                ImageId = reader.GetInt64(0),
-                ProjectId = reader.GetInt64(1),
-                ImageUrl = reader.GetString(2)
-            };
+            return null;
         }
 
-        return null;
+        return new ProjectImage
+        {
+            ImageId = reader.GetInt64(0),
+            ProjectId = reader.GetInt64(1),
+            ImageUrl = reader.GetString(2)
+        };
     }
 
+    // ADD IMAGE
     public async Task AddAsync(ProjectImage image)
     {
-        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var connection =
+            await _dataSource.OpenConnectionAsync();
 
         const string sql = @"
             INSERT INTO portfolio.project_image
@@ -81,15 +89,18 @@ public class ProjectImageRepository
                 (@project_id, @image_url);";
 
         await using var command = new NpgsqlCommand(sql, connection);
+
         command.Parameters.AddWithValue("project_id", image.ProjectId);
         command.Parameters.AddWithValue("image_url", image.ImageUrl);
 
         await command.ExecuteNonQueryAsync();
     }
 
+    // UPDATE IMAGE
     public async Task UpdateAsync(ProjectImage image)
     {
-        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var connection =
+            await _dataSource.OpenConnectionAsync();
 
         const string sql = @"
             UPDATE portfolio.project_image
@@ -97,21 +108,25 @@ public class ProjectImageRepository
             WHERE image_id = @image_id;";
 
         await using var command = new NpgsqlCommand(sql, connection);
+
         command.Parameters.AddWithValue("image_url", image.ImageUrl);
         command.Parameters.AddWithValue("image_id", image.ImageId);
 
         await command.ExecuteNonQueryAsync();
     }
 
+    // DELETE IMAGE
     public async Task DeleteAsync(long id)
     {
-        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var connection =
+            await _dataSource.OpenConnectionAsync();
 
         const string sql = @"
             DELETE FROM portfolio.project_image
             WHERE image_id = @id;";
 
         await using var command = new NpgsqlCommand(sql, connection);
+
         command.Parameters.AddWithValue("id", id);
 
         await command.ExecuteNonQueryAsync();

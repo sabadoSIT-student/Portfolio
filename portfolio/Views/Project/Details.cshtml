@@ -1,100 +1,128 @@
 ﻿@model portfolio.Models.Project
-@using portfolio.Models
 @using System.Text.RegularExpressions
 
 @{
     ViewData["Title"] = "Project Details";
 
-    var images = ViewBag.Images as List<ProjectImage>
-        ?? new List<ProjectImage>();
+    var images = ViewBag.Images as IEnumerable<portfolio.Models.ProjectImage>;
 
-    var videoMatch = string.IsNullOrWhiteSpace(Model.VideoUrl)
-        ? Match.Empty
-        : Regex.Match(
-            Model.VideoUrl,
-            @"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))([A-Za-z0-9_-]{11})",
-            RegexOptions.IgnoreCase);
+    var videoMatch = Regex.Match(
+        Model.VideoUrl ?? string.Empty,
+        @"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{11})"
+    );
+
+    var videoId = videoMatch.Success
+        ? videoMatch.Groups[1].Value
+        : null;
 }
 
-<div class="container mt-4">
+<div class="container mt-5">
 
-    <h1>@Model.Title</h1>
+    <!-- BACK BUTTON -->
 
-    <div class="card mt-3">
-        <div class="card-body">
+    <a asp-action="Index" class="btn btn-secondary mb-4">
+        ← BACK TO PROJECTS
+    </a>
 
-            <h4>Project Description</h4>
-            <p>
-                @(string.IsNullOrWhiteSpace(Model.Description)
-                    ? "No description available."
-                    : Model.Description)
-            </p>
+    <!-- PROJECT HEADER -->
 
-            <hr />
+    <section class="project-details-hero">
 
-            <h4>Project Images</h4>
+        <span class="hero-label">
+            PROJECT SHOWCASE
+        </span>
 
-            @if (images.Count == 0)
-            {
-                <p>No project images available.</p>
-            }
-            else
-            {
-                <div class="row">
-                    @foreach (var image in images)
-                    {
-                        <div class="col-md-4 mb-3">
-                            <div class="card h-100">
-                                <img src="@image.ImageUrl"
-                                     alt="@Model.Title"
-                                     class="card-img-top"
-                                     style="height: 220px; object-fit: cover;"
-                                     loading="lazy" />
-                            </div>
-                        </div>
-                    }
-                </div>
-            }
+        <h1>@Model.Title</h1>
 
-            <hr />
+        <p>
+            @Model.Description
+        </p>
 
-            <h4>Project Video</h4>
-
-            @if (videoMatch.Success)
-            {
-                <div class="ratio ratio-16x9 mb-3">
-                    <iframe src="https://www.youtube-nocookie.com/embed/@videoMatch.Groups[1].Value"
-                            title="Project Video"
-                            allowfullscreen>
-                    </iframe>
-                </div>
-            }
-            else if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
-            {
-                <a href="@Model.VideoUrl"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Watch Project Video
-                </a>
-            }
-            else
-            {
-                <p>No project video available.</p>
-            }
-
-            <hr />
+        <div class="mt-4">
 
             <a asp-action="Edit"
                asp-route-id="@Model.ProjectId"
                class="btn btn-warning">
-                Edit Project
+                EDIT PROJECT
             </a>
 
-            <a asp-action="Index"
-               class="btn btn-secondary">
-                Back to Projects
+            <a asp-action="Delete"
+               asp-route-id="@Model.ProjectId"
+               class="btn btn-danger">
+                DELETE PROJECT
             </a>
 
         </div>
-    </div>
+
+    </section>
+
+    <!-- PROJECT IMAGE GALLERY -->
+
+    <section class="mt-5">
+
+        <h2 class="section-title">
+            PROJECT GALLERY
+        </h2>
+
+        @if (images != null && images.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var image in images)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="gallery-card">
+
+                            <img src="@image.ImageUrl"
+                                 alt="Project image"
+                                 class="gallery-image" />
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="home-card text-center">
+
+                <div class="home-card-icon">
+                    🖼️
+                </div>
+
+                <h3>No Images Available</h3>
+
+                <p>
+                    No images have been added to this project yet.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+    <!-- PROJECT VIDEO -->
+    @if (!string.IsNullOrWhiteSpace(videoId))
+    {
+        <section class="mt-5 mb-5">
+
+            <h2 class="section-title">
+                PROJECT VIDEO
+            </h2>
+
+            <div class="ratio ratio-16x9">
+
+                <iframe src="https://www.youtube-nocookie.com/embed/@videoId"
+                        title="Project video"
+                        allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+    }
+
 </div>

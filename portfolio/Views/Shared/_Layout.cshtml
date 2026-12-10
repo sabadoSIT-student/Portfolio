@@ -3,10 +3,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - Portfolio</title>
+    <title>@ViewData["Title"] - SABADO PORTFOLIO</title>
 
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -21,34 +20,34 @@
 </head>
 
 <body>
-
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
 
-                <a class="navbar-brand fw-bold"
+                <a class="navbar-brand"
                    asp-controller="Home"
                    asp-action="Index">
-                    SABADO PORTFOLIO
+                    ◈ SABADO
                 </a>
 
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar">
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="collapse navbar-collapse"
-                     id="mainNavbar">
+                <div class="collapse navbar-collapse" id="mainNavbar">
 
-                    <ul class="navbar-nav me-auto">
-
+                    <ul class="navbar-nav mx-auto">
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
                                asp-action="Index">
-                                Home
+                                HOME
                             </a>
                         </li>
 
@@ -56,7 +55,7 @@
                             <a class="nav-link"
                                asp-controller="Course"
                                asp-action="Index">
-                                Courses
+                                COURSES
                             </a>
                         </li>
 
@@ -64,16 +63,15 @@
                             <a class="nav-link"
                                asp-controller="Project"
                                asp-action="Index">
-                                Projects
+                                PROJECTS
                             </a>
                         </li>
-
                     </ul>
 
                     <a asp-controller="Course"
                        asp-action="Create"
                        class="btn btn-outline-light">
-                        Editor
+                        EDITOR
                     </a>
 
                 </div>
@@ -85,18 +83,22 @@
         @RenderBody()
     </main>
 
-    <footer class="border-top footer text-muted mt-5 py-3">
+    <footer class="mt-5 py-4">
         <div class="container text-center">
-            &copy; @DateTime.Now.Year - My Portfolio
+            <strong>SABADO PORTFOLIO</strong>
+            <p class="mb-0 mt-2">
+                Create. Code. Explore.
+                © @DateTime.Now.Year
+            </p>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="~/js/site.js"
             asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>
